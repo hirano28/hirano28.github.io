@@ -29,6 +29,11 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@hirano28'
 
+      - name: Use npm 11
+        # O projeto declara npm 11 (packageManager); o npm 10 que vem com o Node 22
+        # falha na resolução de peers da árvore atual (erro "edgesOut").
+        run: npm install -g npm@11
+
       - name: Install dependencies
         # Drop the local file-linked lockfile (used for offline dev via `npm run ds:link`)
         # so the Design System is resolved from GitHub Packages on CI.

@@ -210,3 +210,20 @@ ul {
     transition: none;
   }
 }
+
+/* O ds-card sempre renderiza as faixas de cabeçalho e rodapé, mesmo vazias: esconde as vazias */
+ds-card .ds-card__header:empty,
+ds-card .ds-card__footer:empty {
+  display: none;
+}
+
+/* Nos projetos, o card ocupa a altura da linha e o rodapé com os links fica alinhado embaixo */
+.projects__grid ds-card .ds-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.projects__grid ds-card .ds-card__body {
+  flex: 1;
+}

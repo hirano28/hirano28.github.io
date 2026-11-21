@@ -13,13 +13,21 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
   name: string;
   description: string;
   tags: string[];
-  link?: string;
-  linkLabel?: string;
+  /** Botões no rodapé do card (demo, código...). Sem links, o card não tem rodapé. */
+  links?: ProjectLink[];
+  /** Selo verde ao lado do nome (ex.: "Usado neste site"). */
   badge?: string;
+  /** Selo neutro ao lado do nome (ex.: "Código privado", "Case profissional"). */
+  note?: string;
 }
 
 export interface EducationItem {
@@ -98,42 +106,73 @@ export interface Translation {
 }
 
 const SKILL_FRONT = [
-  'Angular (v13–v17+)',
-  'Micro Front-Ends (MFE)',
-  'Single Page Applications',
+  'Angular (v13–v22, signals, standalone)',
   'TypeScript',
-  'JavaScript',
-  'Bootstrap',
+  'RxJS',
+  'Micro Front-Ends (MFE)',
+  'Design Systems',
+  'Storybook',
   'Angular Material',
-  'Flame',
+  'SCSS',
+  'Bootstrap',
 ];
 
 const SKILL_BACK = [
   'Java (Spring Boot)',
-  'Node.js (Express)',
+  'Node.js (Express, NestJS)',
+  'Python (FastAPI)',
   'REST APIs',
   'Microservices',
   'BFF',
-  'API Gateways / Security Middlewares',
-  'JUnit',
-  'Mockito',
+  'Spring Security · JWT',
+  'API Gateways',
 ];
+
+const SKILL_AI_PT = [
+  'LLMs (Gemini, Claude)',
+  'Agentes com LLM',
+  'RAG',
+  'pgvector',
+  'Validação contra alucinação',
+  'Claude Code',
+  'Redes neurais no navegador (ONNX)',
+];
+
+const SKILL_AI_EN = [
+  'LLMs (Gemini, Claude)',
+  'LLM agents',
+  'RAG',
+  'pgvector',
+  'Hallucination guards',
+  'Claude Code',
+  'In-browser neural nets (ONNX)',
+];
+
+const SKILL_QA = ['Jest', 'Vitest', 'Jasmine', 'Karma', 'Cypress', 'JUnit', 'Mockito'];
 
 const SKILL_DEVOPS = [
   'Docker',
-  'Docker Compose',
   'Kubernetes',
   'AWS',
   'Azure',
-  'Ansible',
-  'CI/CD (Jenkins, GitLab CI)',
+  'Google Cloud Run',
+  'Vercel',
+  'GitHub Actions',
+  'Jenkins',
+  'GitLab CI',
   'SonarQube',
-  'Git / GitHub / GitLab',
+  'Ansible',
 ];
 
-const SKILL_QA = ['Jasmine', 'Karma', 'Cypress', 'E2E', 'Unit Testing'];
-const SKILL_DB = ['PostgreSQL', 'Oracle', 'SQL Server', 'MongoDB', 'MariaDB'];
-const SKILL_MON = ['Zabbix', 'Grafana', 'GLPI', 'OTRS', 'Nextcloud'];
+const SKILL_DB = ['PostgreSQL', 'Supabase', 'MongoDB', 'Oracle', 'SQL Server', 'MariaDB'];
+
+const LINKS = {
+  rumoAoTronoPlay: 'https://hirano28.github.io/rumo-ao-trono/',
+  rumoAoTronoCode: 'https://github.com/hirano28/rumo-ao-trono',
+  coreDesignSystem: 'https://github.com/hirano28/core-design-system',
+  revendaApp: 'https://github.com/hirano28/revenda-bras-app',
+  revendaApi: 'https://github.com/hirano28/revenda-bras-api',
+};
 
 export const TRANSLATIONS: Record<Locale, Translation> = {
   pt: {
@@ -156,35 +195,35 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     hero: {
       greeting: 'Olá, eu sou',
       name: 'Edson Hirano',
-      role: 'Engenheiro de Software Sênior · Full-Stack',
+      role: 'Desenvolvedor Full-Stack Principal',
       tagline:
-        'Especialista no ecossistema Front-End (Angular) com forte atuação em Back-End moderno (Java/Spring Boot, Node.js). Projeto e implemento arquiteturas de alta escalabilidade — Micro Front-Ends, Microserviços e BFF.',
+        'Desenvolvo aplicações web para bancos e empresas de segurança digital, do front-end em Angular aos serviços em Java, Node.js e Python. Nos projetos pessoais, construo produtos com IA aplicada: agentes com LLM, RAG e pipelines automatizados.',
       location: 'São Paulo · SP',
       available: 'Disponível para remoto',
       stats: [
-        { value: '7+', label: 'anos de experiência' },
-        { value: '13→17+', label: 'versões de Angular' },
-        { value: 'MFE · BFF', label: 'arquiteturas modernas' },
+        { value: '7+', label: 'anos em TI (6 como dev)' },
+        { value: '13→22', label: 'versões de Angular' },
+        { value: 'LLM · RAG', label: 'IA aplicada em produtos' },
       ],
     },
     about: {
       eyebrow: 'Sobre mim',
-      title: 'Soluções robustas que impactam o negócio',
+      title: 'Software que se sustenta em produção',
       paragraphs: [
-        'Engenheiro de Software Sênior com mais de 7 anos de sólida experiência em TI, especializado no ecossistema Front-End com profunda expertise em Angular e forte atuação em arquiteturas modernas de Back-End (Java/Spring Boot, Node.js).',
-        'Histórico comprovado no desenho e implementação de estruturas de alta escalabilidade — Micro Front-Ends, Microserviços, padrões BFF e malhas de segurança — atuando ativamente em transformação digital, migração de sistemas legados e automação de infraestrutura em nuvem.',
+        'Sou desenvolvedor full-stack, com mais de 7 anos em TI e 6 como desenvolvedor. Trabalho principalmente com Angular no front-end e com Java (Spring Boot), Node.js e Python no back-end, em sistemas de bancos e de empresas de segurança digital.',
+        'Já conduzi migrações de Angular legado, criei design systems, implantei testes automatizados e pipelines de CI/CD e oriento equipes em boas práticas de teste. Uso agentes de IA como o Claude Code no dia a dia e, nos projetos pessoais, construo produtos com LLMs, RAG e automação de ponta a ponta.',
       ],
       highlights: [
-        'Liderança técnica em migrações de sistemas legados',
-        'Cultura de testes automatizados e qualidade (E2E)',
-        'DevOps, CI/CD e automação de infraestrutura',
-        'Metodologias ágeis (Scrum, Kanban)',
+        'Migração de Angular legado para versões atuais',
+        'Testes automatizados com Jest, Jasmine e Cypress',
+        'CI/CD, Docker e deploy em nuvem',
+        'IA aplicada: agentes, RAG e validação de saída de LLM',
       ],
     },
     experience: {
       eyebrow: 'Trajetória',
       title: 'Experiência profissional',
-      lead: 'Mais de 7 anos construindo produtos digitais críticos para grandes empresas.',
+      lead: 'Mais de 7 anos em TI, a maior parte em sistemas de bancos e grandes empresas.',
       clientLabel: 'Cliente',
       items: [
         {
@@ -192,9 +231,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Especialista em Desenvolvimento de Software (Full-Stack)',
           period: 'Mai 2026 — Atual',
           bullets: [
-            'Liderança técnica na migração estratégica de sistemas corporativos legados para as versões mais atuais de Angular e Java.',
-            'Desenho e implementação de arquiteturas modernas e seguras com Microserviços, Micro Front-Ends e padrões BFF.',
-            'Desenvolvimento e integração de APIs e middlewares de segurança para proteção de dados críticos.',
+            'Liderança técnica na migração de sistemas corporativos legados para versões atuais de Angular e Java.',
+            'Arquiteturas com Microsserviços, Micro Front-Ends e BFF, com camadas de API seguras.',
+            'Desenvolvimento e integração de APIs e middlewares de segurança para dados sensíveis.',
           ],
         },
         {
@@ -203,9 +242,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           period: 'Ago 2025 — Abr 2026',
           client: 'Banco Votorantim',
           bullets: [
-            'Concepção e criação de um Design System robusto, unificando a experiência de UI/UX e a escalabilidade dos produtos digitais.',
-            'Versionamento avançado de aplicações Angular complexas e arquitetura de integração ponta a ponta.',
-            'Acoplamento de Front-Ends modernos a camadas de BFF para otimização de performance e consumo de dados.',
+            'Criação de um Design System corporativo para unificar a UI/UX dos produtos digitais do banco.',
+            'Evolução de versões de aplicações Angular complexas e integração de ponta a ponta.',
+            'Integração de front-ends Angular com camadas de BFF para melhorar performance e consumo de dados.',
           ],
         },
         {
@@ -214,9 +253,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           period: 'Jan 2023 — Ago 2025',
           client: 'Valid',
           bullets: [
-            'Principal desenvolvedor Front-End de um ecossistema central com impacto financeiro e operacional direto.',
-            'Coordenou e executou a migração de uma aplicação enterprise complexa do Angular 13 para o Angular 16.',
-            'Elevou a cobertura de testes com Jasmine, Karma e Cypress e estruturou pipelines de CI/CD via Jenkins com análise no SonarQube.',
+            'Desenvolvedor Front-End principal de um sistema central, com impacto financeiro e operacional direto.',
+            'Coordenei e executei a migração de uma aplicação enterprise do Angular 13 para o 16.',
+            'Aumentei a cobertura de testes com Jasmine, Karma e Cypress e estruturei CI/CD no Jenkins com análise no SonarQube.',
           ],
         },
         {
@@ -224,9 +263,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Engenheiro de Software Sênior',
           period: 'Ago 2022 — Jan 2023',
           bullets: [
-            'Desenvolvimento de ecossistemas Front-End escaláveis com MFE, SPA, SOLID e Clean Code usando Angular e Angular Material.',
-            'Criação de APIs resilientes e microsserviços de alta performance em Java com Spring Boot.',
-            'Testes unitários ponta a ponta para Front e Back-End com Karma, Jasmine, JUnit e Mockito sobre PostgreSQL.',
+            'Front-ends com Micro Front-Ends e SPA em Angular e Angular Material, seguindo SOLID e Clean Code.',
+            'APIs e microsserviços em Java com Spring Boot.',
+            'Testes unitários no front-end e no back-end com Karma, Jasmine, JUnit e Mockito, sobre PostgreSQL.',
           ],
         },
         {
@@ -234,9 +273,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Desenvolvedor de Software Pleno',
           period: 'Dez 2021 — Jul 2022',
           bullets: [
-            'Soluções web críticas para o setor financeiro internacional com Angular, Bootstrap e componentes customizados.',
-            'APIs corporativas estáveis e performáticas em Node.js (Express).',
-            'Motores parametrizáveis e resilientes para automação de fluxos internos; manipulação de Oracle, SQL Server, PostgreSQL e MongoDB.',
+            'Aplicações web para o setor financeiro com Angular, Bootstrap e componentes próprios.',
+            'APIs corporativas em Node.js (Express).',
+            'Motores parametrizáveis para automação de fluxos internos, com Oracle, SQL Server, PostgreSQL e MongoDB.',
           ],
         },
         {
@@ -244,9 +283,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Desenvolvedor de Software Júnior',
           period: 'Dez 2020 — Dez 2021',
           bullets: [
-            'Desenvolvimento de módulos e integrações via Micro Front-Ends e SPAs com práticas ágeis e Git.',
-            'Lógica Back-End multiplataforma com Java (Spring Boot) e Node.js.',
-            'Rotinas de testes unitários e automações com esteiras Jenkins e Kanban.',
+            'Módulos e integrações com Micro Front-Ends e SPAs, em times ágeis.',
+            'Lógica de back-end com Java (Spring Boot) e Node.js.',
+            'Testes unitários e automação com esteiras no Jenkins.',
           ],
         },
         {
@@ -254,9 +293,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Analista de Suporte Júnior & Trainee',
           period: 'Fev 2019 — Nov 2020',
           bullets: [
-            'Suporte N1, N2 e N3 em infraestrutura física e nuvem (servidores Linux e Windows).',
-            'Automação de processos internos de TI e integrações via REST API.',
-            'Desenvolvimento inicial de testes, versionamento de código e manutenção do inventário tecnológico.',
+            'Suporte N1 a N3 em infraestrutura física e em nuvem (servidores Linux e Windows).',
+            'Automação de processos internos de TI e integrações via API REST.',
+            'Primeiros passos com testes, versionamento de código e inventário de TI.',
           ],
         },
       ],
@@ -264,19 +303,19 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     skills: {
       eyebrow: 'Stack',
       title: 'Habilidades técnicas',
-      lead: 'Ferramentas e tecnologias que uso para entregar do front ao deploy.',
+      lead: 'Ferramentas e tecnologias que uso do front-end ao deploy.',
       groups: [
         { title: 'Front-End', items: SKILL_FRONT },
         { title: 'Back-End & API', items: SKILL_BACK },
-        { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
+        { title: 'IA aplicada', items: SKILL_AI_PT },
         { title: 'Qualidade & Testes', items: SKILL_QA },
+        { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
         { title: 'Bancos de Dados', items: SKILL_DB },
-        { title: 'Monitoramento', items: SKILL_MON },
       ],
       languagesTitle: 'Idiomas',
       languages: [
-        { name: 'Português', level: 'Nativo / Fluente' },
-        { name: 'Inglês', level: 'Avançado (fluência técnica)' },
+        { name: 'Português', level: 'Nativo' },
+        { name: 'Inglês', level: 'Fluente' },
         { name: 'Espanhol', level: 'Básico' },
       ],
       educationTitle: 'Educação & Certificações',
@@ -287,48 +326,108 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
         },
         {
           title: 'Cursos complementares',
-          detail: 'Agile-Scrum · Cultura DevOps · Docker & Docker Compose · Ansible · Lógica Avançada',
+          detail:
+            'Agile-Scrum · Cultura DevOps · Docker & Docker Compose · Ansible · Lógica Avançada',
         },
       ],
     },
     projects: {
-      eyebrow: 'Cases',
+      eyebrow: 'Projetos',
       title: 'Projetos em destaque',
-      lead: 'Alguns dos trabalhos que representam minha forma de construir software.',
+      lead: 'Produtos que construí de ponta a ponta e alguns cases profissionais. Os repositórios privados eu mostro em entrevista.',
       items: [
+        {
+          name: 'Hexágono — treino de xadrez com IA',
+          description:
+            'Coleta as partidas do jogador no Lichess e no Chess.com, acha os erros com o Stockfish e usa o Gemini para diagnosticar a causa de cada um. Um RAG sobre livros de xadrez cita a teoria certa, e o app prescreve e aplica o treino com repetição espaçada. Lances e páginas citados pelo LLM passam por validação contra alucinação.',
+          tags: [
+            'Python',
+            'FastAPI',
+            'Gemini',
+            'RAG · pgvector',
+            'Stockfish',
+            'Angular',
+            'Supabase',
+            'Cloud Run',
+          ],
+          note: 'Código privado',
+        },
+        {
+          name: 'Rumo ao Trono',
+          description:
+            'Jogo narrativo de xadrez no navegador: você vive a carreira de um enxadrista em Riga nos anos 1950, até a final do campeonato soviético. Os adversários erram como gente do nível deles graças à rede neural Maia rodando no navegador, e os testes barram qualquer fato histórico sem fonte.',
+          tags: [
+            'TypeScript',
+            'Phaser',
+            'Maia · ONNX',
+            'Stockfish (WASM)',
+            'Vitest',
+            'GitHub Pages',
+          ],
+          links: [
+            { label: 'Jogar', url: LINKS.rumoAoTronoPlay },
+            { label: 'Código', url: LINKS.rumoAoTronoCode },
+          ],
+        },
         {
           name: 'Core Design System',
           description:
-            'Design System em Angular 22 com 18 componentes acessíveis, tokens de tema e documentação no Storybook. Este próprio portfólio foi construído consumindo esta biblioteca.',
-          tags: ['Angular 22', 'Storybook', 'Design Tokens', 'A11y'],
-          badge: 'Powering este site',
+            'Biblioteca Angular 22 com 17 componentes acessíveis, tokens de tema, modo escuro e documentação no Storybook, publicada no GitHub Packages. Este portfólio é construído com ela.',
+          tags: ['Angular 22', 'Storybook', 'Design Tokens', 'A11y', 'Vitest'],
+          badge: 'Usado neste site',
+          links: [{ label: 'Código', url: LINKS.coreDesignSystem }],
+        },
+        {
+          name: 'Revenda Brás',
+          description:
+            'Loja online para revenda de produtos do Brás no interior de SP: vitrine para o cliente e painel administrativo com login, cadastro de produtos e upload de fotos. Front-end em Angular e API em Spring Boot com autenticação JWT.',
+          tags: [
+            'Angular 21',
+            'Java 25',
+            'Spring Boot 4',
+            'Spring Security · JWT',
+            'MongoDB',
+            'Cloudinary',
+          ],
+          links: [
+            { label: 'Front-end', url: LINKS.revendaApp },
+            { label: 'API', url: LINKS.revendaApi },
+          ],
+        },
+        {
+          name: 'netlab',
+          description:
+            'Laboratório de segurança da minha própria rede: o Pi-hole em Docker registra o DNS, scripts Python inventariam os dispositivos e procuram anomalias (beaconing, domínios gerados por algoritmo, destinos raros), e um runner self-hosted do GitHub Actions roda as varreduras e abre uma issue quando encontra algo.',
+          tags: ['Python', 'Docker', 'Pi-hole', 'GitHub Actions', 'Segurança de rede'],
+          note: 'Código privado',
+        },
+        {
+          name: 'Idle RPG',
+          description:
+            'RPG idle para navegador e Android, pensado como produto: loop de progressão com renda passiva, upgrades e progresso offline, PWA com service worker, app Android via Capacitor e servidor NestJS no mesmo monorepo.',
+          tags: ['Angular 21', 'Signals', 'Tailwind', 'PWA', 'Capacitor', 'NestJS'],
+          note: 'Código privado',
         },
         {
           name: 'Design System — Banco Votorantim',
           description:
-            'Concepção de um Design System corporativo para unificar a experiência de UI/UX e a escalabilidade dos produtos digitais do banco, integrado a camadas de BFF.',
+            'Criação de um Design System corporativo para unificar a UI/UX dos produtos digitais do banco, integrado a camadas de BFF.',
           tags: ['Angular', 'Design System', 'BFF', 'UI/UX'],
+          note: 'Case profissional',
         },
         {
           name: 'Migração Enterprise — Valid',
           description:
-            'Coordenação e execução da migração de uma aplicação enterprise altamente complexa do Angular 13 para o 16, com cultura de testes automatizados e CI/CD via Jenkins e SonarQube.',
+            'Migração de uma aplicação enterprise complexa do Angular 13 para o 16, com testes automatizados e CI/CD no Jenkins com SonarQube.',
           tags: ['Angular 13→16', 'Cypress', 'Jenkins', 'SonarQube'],
-        },
-        {
-          name: 'GitHub',
-          description:
-            'Repositórios pessoais e experimentos — incluindo projetos em TypeScript. Confira o código e as contribuições.',
-          tags: ['Open Source', 'TypeScript'],
-          link: 'https://github.com/hirano28',
-          linkLabel: 'Abrir GitHub',
+          note: 'Case profissional',
         },
       ],
     },
     contact: {
       eyebrow: 'Contato',
       title: 'Vamos conversar',
-      lead: 'Aberto a oportunidades remotas e novos desafios. Entre em contato pelo canal que preferir.',
+      lead: 'Aberto a oportunidades remotas e a projetos como freelancer. Fale comigo pelo canal que preferir.',
       emailLabel: 'E-mail',
       phoneLabel: 'Telefone',
       locationLabel: 'Localização',
@@ -360,35 +459,35 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     hero: {
       greeting: "Hi, I'm",
       name: 'Edson Hirano',
-      role: 'Senior Software Engineer · Full-Stack',
+      role: 'Lead Full-Stack Engineer',
       tagline:
-        'Front-End specialist (Angular) with strong modern Back-End experience (Java/Spring Boot, Node.js). I design and implement highly scalable architectures — Micro Front-Ends, Microservices and BFF.',
+        'I build web applications for banks and digital security companies, from Angular front-ends to services in Java, Node.js and Python. On my own projects, I build products with applied AI: LLM agents, RAG and automated pipelines.',
       location: 'São Paulo · Brazil',
       available: 'Available for remote',
       stats: [
-        { value: '7+', label: 'years of experience' },
-        { value: '13→17+', label: 'Angular versions' },
-        { value: 'MFE · BFF', label: 'modern architectures' },
+        { value: '7+', label: 'years in IT (6 as a developer)' },
+        { value: '13→22', label: 'Angular versions' },
+        { value: 'LLM · RAG', label: 'applied AI in products' },
       ],
     },
     about: {
       eyebrow: 'About me',
-      title: 'Robust solutions that drive business results',
+      title: 'Software that holds up in production',
       paragraphs: [
-        'Senior Software Engineer with 7+ years of solid IT experience, specialized in the Front-End ecosystem with deep Angular expertise and strong work in modern Back-End architectures (Java/Spring Boot, Node.js).',
-        'Proven track record designing and implementing highly scalable structures — Micro Front-Ends, Microservices, BFF patterns and security layers — while actively driving digital transformation, legacy migration and cloud infrastructure automation.',
+        "I'm a full-stack developer with 7+ years in IT, 6 of them as a developer. I work mostly with Angular on the front-end and Java (Spring Boot), Node.js and Python on the back-end, on systems for banks and digital security companies.",
+        "I've led legacy Angular migrations, built design systems, set up automated testing and CI/CD pipelines, and I coach teams on testing practices. I use AI agents such as Claude Code every day, and on my own projects I build products with LLMs, RAG and end-to-end automation.",
       ],
       highlights: [
-        'Technical leadership on legacy system migrations',
-        'Automated testing and quality culture (E2E)',
-        'DevOps, CI/CD and infrastructure automation',
-        'Agile methodologies (Scrum, Kanban)',
+        'Legacy Angular migrations to current versions',
+        'Automated testing with Jest, Jasmine and Cypress',
+        'CI/CD, Docker and cloud deployment',
+        'Applied AI: agents, RAG and LLM output validation',
       ],
     },
     experience: {
       eyebrow: 'Journey',
       title: 'Professional experience',
-      lead: '7+ years building critical digital products for large companies.',
+      lead: '7+ years in IT, mostly on systems for banks and large companies.',
       clientLabel: 'Client',
       items: [
         {
@@ -396,9 +495,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Software Development Specialist (Full-Stack)',
           period: 'May 2026 — Present',
           bullets: [
-            'Technical leadership on the strategic migration of legacy corporate systems to the latest Angular and Java versions.',
-            'Design and implementation of modern, secure architectures with Microservices, Micro Front-Ends and BFF patterns.',
-            'Development and integration of APIs and security middlewares to protect critical data.',
+            'Technical lead on migrating legacy enterprise systems to current Angular and Java versions.',
+            'Microservices, Micro Front-End and BFF architectures with secure API layers.',
+            'Built and integrated APIs and security middlewares for sensitive data.',
           ],
         },
         {
@@ -407,9 +506,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           period: 'Aug 2025 — Apr 2026',
           client: 'Banco Votorantim',
           bullets: [
-            'Conception and creation of a robust Design System, unifying UI/UX experience and scalability across digital products.',
-            'Advanced versioning of complex Angular applications and end-to-end integration architecture.',
-            'Coupling modern Front-Ends to BFF layers to optimize performance and data consumption.',
+            "Built a corporate Design System to unify UI/UX across the bank's digital products.",
+            'Upgraded complex Angular applications and their end-to-end integrations.',
+            'Integrated Angular front-ends with BFF layers to improve performance and data access.',
           ],
         },
         {
@@ -418,9 +517,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           period: 'Jan 2023 — Aug 2025',
           client: 'Valid',
           bullets: [
-            'Lead Front-End developer of a core ecosystem with direct financial and operational impact.',
-            'Coordinated and executed the migration of a complex enterprise application from Angular 13 to Angular 16.',
-            'Raised test coverage with Jasmine, Karma and Cypress and built CI/CD pipelines via Jenkins with SonarQube analysis.',
+            'Lead front-end developer of a core system with direct financial and operational impact.',
+            'Planned and carried out the migration of an enterprise application from Angular 13 to 16.',
+            'Raised test coverage with Jasmine, Karma and Cypress, and set up CI/CD on Jenkins with SonarQube analysis.',
           ],
         },
         {
@@ -428,9 +527,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Senior Software Engineer',
           period: 'Aug 2022 — Jan 2023',
           bullets: [
-            'Built scalable Front-End ecosystems with MFE, SPA, SOLID and Clean Code using Angular and Angular Material.',
-            'Created resilient APIs and high-performance microservices in Java with Spring Boot.',
-            'End-to-end unit testing for Front and Back-End with Karma, Jasmine, JUnit and Mockito on PostgreSQL.',
+            'Micro Front-End and SPA front-ends with Angular and Angular Material, following SOLID and Clean Code.',
+            'APIs and microservices in Java with Spring Boot.',
+            'Front-end and back-end unit tests with Karma, Jasmine, JUnit and Mockito, on PostgreSQL.',
           ],
         },
         {
@@ -438,9 +537,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Mid-level Software Developer',
           period: 'Dec 2021 — Jul 2022',
           bullets: [
-            'Critical web solutions for the international financial sector with Angular, Bootstrap and custom components.',
-            'Stable, performant corporate APIs on Node.js (Express).',
-            'Parametrizable, resilient engines for internal workflow automation; worked with Oracle, SQL Server, PostgreSQL and MongoDB.',
+            'Web applications for the financial sector with Angular, Bootstrap and custom components.',
+            'Corporate APIs on Node.js (Express).',
+            'Configurable engines for internal workflow automation, on Oracle, SQL Server, PostgreSQL and MongoDB.',
           ],
         },
         {
@@ -448,9 +547,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Junior Software Developer',
           period: 'Dec 2020 — Dec 2021',
           bullets: [
-            'Developed modules and integrations via Micro Front-Ends and SPAs with agile practices and Git.',
-            'Cross-platform Back-End logic with Java (Spring Boot) and Node.js.',
-            'Unit testing routines and automation with Jenkins pipelines and Kanban.',
+            'Modules and integrations with Micro Front-Ends and SPAs, in agile teams.',
+            'Back-end logic with Java (Spring Boot) and Node.js.',
+            'Unit tests and automation with Jenkins pipelines.',
           ],
         },
         {
@@ -458,9 +557,9 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           role: 'Junior Support Analyst & Trainee',
           period: 'Feb 2019 — Nov 2020',
           bullets: [
-            'L1, L2 and L3 support for physical and cloud infrastructure (Linux and Windows servers).',
-            'IT process automation and data flow integrations via REST API.',
-            'Early test development, code versioning and technology asset inventory maintenance.',
+            'L1–L3 support for on-premises and cloud infrastructure (Linux and Windows servers).',
+            'Automated internal IT processes and REST API integrations.',
+            'Early work on testing, version control and IT asset inventory.',
           ],
         },
       ],
@@ -468,19 +567,19 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     skills: {
       eyebrow: 'Stack',
       title: 'Technical skills',
-      lead: 'Tools and technologies I use to deliver from front-end to deploy.',
+      lead: 'Tools and technologies I use from front-end to deploy.',
       groups: [
         { title: 'Front-End', items: SKILL_FRONT },
         { title: 'Back-End & API', items: SKILL_BACK },
-        { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
+        { title: 'Applied AI', items: SKILL_AI_EN },
         { title: 'Quality & Testing', items: SKILL_QA },
+        { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
         { title: 'Databases', items: SKILL_DB },
-        { title: 'Monitoring', items: SKILL_MON },
       ],
       languagesTitle: 'Languages',
       languages: [
-        { name: 'Portuguese', level: 'Native / Fluent' },
-        { name: 'English', level: 'Advanced (technical fluency)' },
+        { name: 'Portuguese', level: 'Native' },
+        { name: 'English', level: 'Fluent' },
         { name: 'Spanish', level: 'Basic' },
       ],
       educationTitle: 'Education & Certifications',
@@ -491,48 +590,108 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
         },
         {
           title: 'Complementary courses',
-          detail: 'Agile-Scrum · DevOps Culture · Docker & Docker Compose · Ansible · Advanced Logic',
+          detail:
+            'Agile-Scrum · DevOps Culture · Docker & Docker Compose · Ansible · Advanced Logic',
         },
       ],
     },
     projects: {
-      eyebrow: 'Cases',
+      eyebrow: 'Projects',
       title: 'Featured projects',
-      lead: 'A few works that represent how I build software.',
+      lead: "Products I built end to end, plus a few professional cases. I'm happy to walk through the private repositories in an interview.",
       items: [
+        {
+          name: 'Hexágono — AI chess coach',
+          description:
+            "Collects a player's games from Lichess and Chess.com, finds the mistakes with Stockfish and uses Gemini to diagnose the cause of each one. A RAG layer over chess books cites the relevant theory, and the app prescribes and runs the training with spaced repetition. Every move and page the LLM cites is checked against the source to block hallucinations.",
+          tags: [
+            'Python',
+            'FastAPI',
+            'Gemini',
+            'RAG · pgvector',
+            'Stockfish',
+            'Angular',
+            'Supabase',
+            'Cloud Run',
+          ],
+          note: 'Private code',
+        },
+        {
+          name: 'Rumo ao Trono',
+          description:
+            "A narrative chess game in the browser: you live a chess player's career in 1950s Riga, all the way to the Soviet championship final. Opponents make human mistakes for their level thanks to the Maia neural network running in the browser, and tests block any historical fact without a source.",
+          tags: [
+            'TypeScript',
+            'Phaser',
+            'Maia · ONNX',
+            'Stockfish (WASM)',
+            'Vitest',
+            'GitHub Pages',
+          ],
+          links: [
+            { label: 'Play', url: LINKS.rumoAoTronoPlay },
+            { label: 'Code', url: LINKS.rumoAoTronoCode },
+          ],
+        },
         {
           name: 'Core Design System',
           description:
-            'An Angular 22 Design System with 18 accessible components, theme tokens and Storybook docs. This very portfolio is built consuming this library.',
-          tags: ['Angular 22', 'Storybook', 'Design Tokens', 'A11y'],
+            'An Angular 22 library with 17 accessible components, theme tokens, dark mode and Storybook docs, published on GitHub Packages. This portfolio is built with it.',
+          tags: ['Angular 22', 'Storybook', 'Design Tokens', 'A11y', 'Vitest'],
           badge: 'Powering this site',
+          links: [{ label: 'Code', url: LINKS.coreDesignSystem }],
+        },
+        {
+          name: 'Revenda Brás',
+          description:
+            "An online store for reselling products from São Paulo's Brás district: a storefront for customers and an admin panel with login, product management and photo uploads. Angular front-end and a Spring Boot API with JWT authentication.",
+          tags: [
+            'Angular 21',
+            'Java 25',
+            'Spring Boot 4',
+            'Spring Security · JWT',
+            'MongoDB',
+            'Cloudinary',
+          ],
+          links: [
+            { label: 'Front-end', url: LINKS.revendaApp },
+            { label: 'API', url: LINKS.revendaApi },
+          ],
+        },
+        {
+          name: 'netlab',
+          description:
+            'A security lab for my own home network: Pi-hole in Docker logs DNS, Python scripts inventory devices and hunt for anomalies (beaconing, algorithm-generated domains, rare destinations), and a self-hosted GitHub Actions runner runs the scans and opens an issue when it finds something.',
+          tags: ['Python', 'Docker', 'Pi-hole', 'GitHub Actions', 'Network security'],
+          note: 'Private code',
+        },
+        {
+          name: 'Idle RPG',
+          description:
+            'An idle RPG for the browser and Android, designed as a product: a progression loop with passive income, upgrades and offline progress, a PWA with a service worker, an Android app via Capacitor and a NestJS server in the same monorepo.',
+          tags: ['Angular 21', 'Signals', 'Tailwind', 'PWA', 'Capacitor', 'NestJS'],
+          note: 'Private code',
         },
         {
           name: 'Design System — Banco Votorantim',
           description:
-            "Conceived a corporate Design System to unify UI/UX experience and scalability across the bank's digital products, integrated with BFF layers.",
+            "Built a corporate Design System to unify UI/UX across the bank's digital products, integrated with BFF layers.",
           tags: ['Angular', 'Design System', 'BFF', 'UI/UX'],
+          note: 'Professional case',
         },
         {
           name: 'Enterprise Migration — Valid',
           description:
-            'Coordinated and executed the migration of a highly complex enterprise application from Angular 13 to 16, with an automated testing culture and CI/CD via Jenkins and SonarQube.',
+            'Migrated a complex enterprise application from Angular 13 to 16, with automated testing and CI/CD on Jenkins with SonarQube.',
           tags: ['Angular 13→16', 'Cypress', 'Jenkins', 'SonarQube'],
-        },
-        {
-          name: 'GitHub',
-          description:
-            'Personal repositories and experiments — including TypeScript projects. Check out the code and contributions.',
-          tags: ['Open Source', 'TypeScript'],
-          link: 'https://github.com/hirano28',
-          linkLabel: 'Open GitHub',
+          note: 'Professional case',
         },
       ],
     },
     contact: {
       eyebrow: 'Contact',
       title: "Let's talk",
-      lead: 'Open to remote opportunities and new challenges. Reach out through your preferred channel.',
+      lead: 'Open to remote roles and freelance projects. Reach out through whichever channel you prefer.',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       locationLabel: 'Location',

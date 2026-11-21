@@ -10,12 +10,17 @@
       @for (project of i18n.t().projects.items; track project.name) {
         <ds-card>
           <div ds-card-header>
-            <div class="projects__title-row">
-              <h3 class="projects__name">{{ project.name }}</h3>
-              @if (project.badge) {
-                <ds-badge [label]="project.badge" tone="success"></ds-badge>
-              }
-            </div>
+            <h3 class="projects__name">{{ project.name }}</h3>
+            @if (project.badge || project.note) {
+              <div class="projects__flags">
+                @if (project.badge) {
+                  <ds-badge [label]="project.badge" tone="success"></ds-badge>
+                }
+                @if (project.note) {
+                  <ds-badge [label]="project.note" tone="neutral"></ds-badge>
+                }
+              </div>
+            }
           </div>
           <div ds-card-body>
             <p class="projects__desc">{{ project.description }}</p>
@@ -25,11 +30,17 @@
               }
             </div>
           </div>
-          @if (project.link) {
-            <div ds-card-footer>
-              <ds-button variant="outline" color="primary" (buttonClick)="open(project)">
-                {{ project.linkLabel ?? i18n.t().actions.viewGithub }}
-              </ds-button>
+          @if (project.links?.length) {
+            <div ds-card-footer class="projects__links">
+              @for (link of project.links; track link.url; let first = $first) {
+                <ds-button
+                  [variant]="first ? 'solid' : 'outline'"
+                  color="primary"
+                  (buttonClick)="open(link.url)"
+                >
+                  {{ link.label }}
+                </ds-button>
+              }
             </div>
           }
         </ds-card>

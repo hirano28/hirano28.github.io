@@ -18,17 +18,16 @@
   transform: translateY(-4px);
 }
 
-.projects__title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  flex-wrap: wrap;
-}
-
 .projects__name {
   font-size: var(--font-size-lg);
   font-weight: 700;
+}
+
+.projects__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
 }
 
 .projects__desc {
@@ -37,6 +36,12 @@
 }
 
 .projects__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.projects__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
