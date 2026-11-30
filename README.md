@@ -5,7 +5,8 @@ Portfólio pessoal (Angular 22) construído **consumindo o próprio Design Syste
 
 - Bilíngue **PT/EN** com toggle (detecção automática + persistência em `localStorage`)
 - **Dark mode** herdado dos tokens do Design System (`[data-theme='dark']`)
-- Seções: Hero, Sobre, Experiência (timeline), Habilidades, Projetos/Cases, Contato
+- Seções: Hero, Sobre, Serviços (freelance), Experiência (timeline), Habilidades, Projetos/Cases, Contato
+- Botões de orçamento pelo WhatsApp e currículo em PDF no idioma da página (gerado por `tools/cv/build_cv.py`)
 - Deploy automático no **GitHub Pages** via GitHub Actions
 
 ## Stack

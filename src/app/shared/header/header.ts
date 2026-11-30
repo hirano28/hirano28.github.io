@@ -5,7 +5,7 @@ import { ThemeService } from '../../core/theme/theme.service';
 
 interface NavLink {
   id: string;
-  key: 'about' | 'experience' | 'skills' | 'projects' | 'contact';
+  key: 'about' | 'services' | 'experience' | 'skills' | 'projects' | 'contact';
 }
 
 @Component({
@@ -23,13 +23,12 @@ export class Header {
 
   protected readonly links: NavLink[] = [
     { id: 'about', key: 'about' },
+    { id: 'services', key: 'services' },
     { id: 'experience', key: 'experience' },
     { id: 'skills', key: 'skills' },
     { id: 'projects', key: 'projects' },
     { id: 'contact', key: 'contact' },
   ];
-
-  protected readonly cvHref = 'cv/edson-hirano-cv.pdf';
 
   @HostListener('window:scroll')
   onScroll(): void {
@@ -55,8 +54,9 @@ export class Header {
   downloadCv(): void {
     this.closeMenu();
     const link = document.createElement('a');
-    link.href = this.cvHref;
-    link.download = 'edson-hirano-cv.pdf';
+    const cv = this.i18n.t().cv;
+    link.href = cv.file;
+    link.download = cv.downloadName;
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();

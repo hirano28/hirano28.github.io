@@ -1,6 +1,9 @@
-Coloque aqui o seu currículo em PDF com o nome exato:
+Currículos baixados pelo botão "Baixar CV" do header, conforme o idioma da página:
 
-  edson-hirano-cv.pdf
+  edson-hirano-cv-pt.pdf  -> português
+  edson-hirano-cv.pdf     -> inglês
 
-O botão "Baixar CV" no header aponta para `cv/edson-hirano-cv.pdf`.
-Enquanto o arquivo real não for adicionado, o download retornará 404.
+Os dois são gerados por tools/cv/build_cv.py (o conteúdo fica no próprio script):
+
+  pip install playwright && playwright install chromium
+  python3 tools/cv/build_cv.py public/cv

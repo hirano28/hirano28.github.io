@@ -157,6 +157,10 @@ ul {
   padding-block: var(--spacing-3xl);
 }
 
+.section--alt {
+  background: var(--color-surface-alt);
+}
+
 .section__eyebrow {
   display: inline-block;
   font-size: var(--font-size-sm);

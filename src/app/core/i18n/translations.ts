@@ -30,6 +30,15 @@ export interface ProjectItem {
   note?: string;
 }
 
+export type ServiceIcon = 'web' | 'game' | 'app' | 'audit';
+
+export interface ServiceItem {
+  icon: ServiceIcon;
+  title: string;
+  description: string;
+  items: string[];
+}
+
 export interface EducationItem {
   title: string;
   detail: string;
@@ -39,6 +48,7 @@ export interface Translation {
   meta: { langName: string };
   nav: {
     about: string;
+    services: string;
     experience: string;
     skills: string;
     projects: string;
@@ -51,7 +61,11 @@ export interface Translation {
     viewGithub: string;
     contactMe: string;
     sendEmail: string;
+    whatsapp: string;
+    requestQuote: string;
   };
+  /** Currículo em PDF baixado pelo botão do header, no idioma da página. */
+  cv: { file: string; downloadName: string };
   hero: {
     greeting: string;
     name: string;
@@ -66,6 +80,15 @@ export interface Translation {
     title: string;
     paragraphs: string[];
     highlights: string[];
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: ServiceItem[];
+    ctaText: string;
+    /** Mensagem que já vem escrita quando o visitante abre o WhatsApp. */
+    whatsappMessage: string;
   };
   experience: {
     eyebrow: string;
@@ -109,12 +132,13 @@ const SKILL_FRONT = [
   'Angular (v13–v22, signals, standalone)',
   'TypeScript',
   'RxJS',
+  'HTML · CSS · JavaScript',
   'Micro Front-Ends (MFE)',
   'Design Systems',
   'Storybook',
   'Angular Material',
   'SCSS',
-  'Bootstrap',
+  'SEO · Core Web Vitals',
 ];
 
 const SKILL_BACK = [
@@ -125,6 +149,7 @@ const SKILL_BACK = [
   'Microservices',
   'BFF',
   'Spring Security · JWT',
+  'OAuth 2.0 · Webhooks',
   'API Gateways',
 ];
 
@@ -148,6 +173,24 @@ const SKILL_AI_EN = [
   'In-browser neural nets (ONNX)',
 ];
 
+const SKILL_GAMES_PT = [
+  'Lua · Luau',
+  'Roblox Studio',
+  'Phaser',
+  'Economia e progressão (idle)',
+  'Lógica no servidor (anti-trapaça)',
+  'IA de jogo (Stockfish, Maia)',
+];
+
+const SKILL_GAMES_EN = [
+  'Lua · Luau',
+  'Roblox Studio',
+  'Phaser',
+  'Economy & progression (idle)',
+  'Server-authoritative logic',
+  'Game AI (Stockfish, Maia)',
+];
+
 const SKILL_QA = ['Jest', 'Vitest', 'Jasmine', 'Karma', 'Cypress', 'JUnit', 'Mockito'];
 
 const SKILL_DEVOPS = [
@@ -167,6 +210,7 @@ const SKILL_DEVOPS = [
 const SKILL_DB = ['PostgreSQL', 'Supabase', 'MongoDB', 'Oracle', 'SQL Server', 'MariaDB'];
 
 const LINKS = {
+  donasDoPedaco: 'https://donas-do-pedaco.vercel.app',
   rumoAoTronoPlay: 'https://hirano28.github.io/rumo-ao-trono/',
   rumoAoTronoCode: 'https://github.com/hirano28/rumo-ao-trono',
   coreDesignSystem: 'https://github.com/hirano28/core-design-system',
@@ -179,6 +223,7 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     meta: { langName: 'Português' },
     nav: {
       about: 'Sobre',
+      services: 'Serviços',
       experience: 'Experiência',
       skills: 'Habilidades',
       projects: 'Projetos',
@@ -191,15 +236,18 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       viewGithub: 'Ver GitHub',
       contactMe: 'Entrar em contato',
       sendEmail: 'Enviar e-mail',
+      whatsapp: 'Chamar no WhatsApp',
+      requestQuote: 'Pedir orçamento',
     },
+    cv: { file: 'cv/edson-hirano-cv-pt.pdf', downloadName: 'edson-hirano-curriculo.pdf' },
     hero: {
       greeting: 'Olá, eu sou',
       name: 'Edson Hirano',
       role: 'Desenvolvedor Full-Stack Principal',
       tagline:
-        'Desenvolvo aplicações web para bancos e empresas de segurança digital, do front-end em Angular aos serviços em Java, Node.js e Python. Nos projetos pessoais, construo produtos com IA aplicada: agentes com LLM, RAG e pipelines automatizados.',
-      location: 'São Paulo · SP',
-      available: 'Disponível para remoto',
+        'Desenvolvo aplicações web para bancos e empresas de segurança digital, do front-end em Angular às APIs em Java, Node.js e Python. Como freelancer, crio sites para negócios de todos os tamanhos e jogos para Roblox em Lua. Nos projetos pessoais, construo produtos com IA aplicada.',
+      location: 'Avaré · SP',
+      available: 'Aberto a vagas remotas e freelas',
       stats: [
         { value: '7+', label: 'anos em TI (6 como dev)' },
         { value: '13→22', label: 'versões de Angular' },
@@ -212,13 +260,73 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       paragraphs: [
         'Sou desenvolvedor full-stack, com mais de 7 anos em TI e 6 como desenvolvedor. Trabalho principalmente com Angular no front-end e com Java (Spring Boot), Node.js e Python no back-end, em sistemas de bancos e de empresas de segurança digital.',
         'Já conduzi migrações de Angular legado, criei design systems, implantei testes automatizados e pipelines de CI/CD e oriento equipes em boas práticas de teste. Uso agentes de IA como o Claude Code no dia a dia e, nos projetos pessoais, construo produtos com LLMs, RAG e automação de ponta a ponta.',
+        'Também atendo como freelancer: sites, landing pages e cardápios digitais feitos sob medida para pequenos, médios e grandes negócios, auditorias de código e jogos para Roblox em Lua (Luau). Meu primeiro cliente de sites, um foodtruck de Avaré, recebe os pedidos pelo WhatsApp com o cardápio digital que eu fiz.',
       ],
       highlights: [
         'Migração de Angular legado para versões atuais',
         'Testes automatizados com Jest, Jasmine e Cypress',
         'CI/CD, Docker e deploy em nuvem',
         'IA aplicada: agentes, RAG e validação de saída de LLM',
+        'Sites e cardápios digitais sob medida para negócios',
+        'Jogos para Roblox em Lua (Luau)',
       ],
+    },
+    services: {
+      eyebrow: 'Freelance',
+      title: 'Como posso ajudar o seu negócio',
+      lead: 'Cada projeto é feito sob medida, sem modelo pronto. Atendo do pequeno comércio à grande empresa, em Avaré e em qualquer lugar, de forma remota.',
+      items: [
+        {
+          icon: 'web',
+          title: 'Sites para negócios',
+          description:
+            'Sites institucionais, landing pages e cardápios digitais para pequenos, médios e grandes negócios: rápidos no celular, fáceis de achar no Google e com contato em um toque.',
+          items: [
+            'Site institucional e landing page',
+            'Cardápio digital com pedido pelo WhatsApp',
+            'Otimização de velocidade e SEO técnico',
+            'Hospedagem, domínio e manutenção mensal',
+          ],
+        },
+        {
+          icon: 'game',
+          title: 'Jogos para Roblox',
+          description:
+            'Jogos e sistemas em Lua (Luau) para o Roblox, com a regra do jogo no servidor para evitar trapaça e monetização dentro das políticas da plataforma.',
+          items: [
+            'Simuladores, tycoons e jogos idle',
+            'Economia, coleção e progressão',
+            'Salvamento de dados dos jogadores',
+            'Game passes e produtos de desenvolvedor',
+          ],
+        },
+        {
+          icon: 'app',
+          title: 'Sistemas e APIs sob medida',
+          description:
+            'Aplicações completas, do front-end em Angular às APIs em Java, Node.js ou Python, com integrações e automações com IA quando fizer sentido.',
+          items: [
+            'Painéis administrativos e sistemas internos',
+            'APIs REST e integrações entre sistemas',
+            'Apps e integrações para e-commerce',
+            'Automação e IA aplicada (LLM e RAG)',
+          ],
+        },
+        {
+          icon: 'audit',
+          title: 'Auditoria de código',
+          description:
+            'Revisão de uma aplicação existente, com relatório claro do que está bom, do que é risco e do que fazer primeiro.',
+          items: [
+            'Segurança e proteção de dados',
+            'Performance e escalabilidade',
+            'Arquitetura, testes e CI/CD',
+            'Plano de melhorias priorizado',
+          ],
+        },
+      ],
+      ctaText: 'Me conte o que você precisa. Respondo com uma proposta e um prazo.',
+      whatsappMessage: 'Olá, Edson! Vi seu portfólio e quero um orçamento.',
     },
     experience: {
       eyebrow: 'Trajetória',
@@ -234,6 +342,16 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
             'Liderança técnica na migração de sistemas corporativos legados para versões atuais de Angular e Java.',
             'Arquiteturas com Microsserviços, Micro Front-Ends e BFF, com camadas de API seguras.',
             'Desenvolvimento e integração de APIs e middlewares de segurança para dados sensíveis.',
+          ],
+        },
+        {
+          company: 'Freelancer',
+          role: 'Desenvolvedor de sites, sistemas e jogos',
+          period: 'Out 2026 — Atual',
+          bullets: [
+            'Sites e cardápios digitais sob medida para negócios locais. O primeiro cliente, um foodtruck de Avaré, recebe os pedidos pelo WhatsApp e assina o serviço mensalmente.',
+            'Auditoria de segurança, escalabilidade e arquitetura da aplicação de um cliente, com documentação e plano de melhorias.',
+            'App para a Loja de Aplicativos da Nuvemshop que controla meios de pagamento e parcelas no checkout (em desenvolvimento).',
           ],
         },
         {
@@ -305,12 +423,12 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       title: 'Habilidades técnicas',
       lead: 'Ferramentas e tecnologias que uso do front-end ao deploy.',
       groups: [
-        { title: 'Front-End', items: SKILL_FRONT },
-        { title: 'Back-End & API', items: SKILL_BACK },
+        { title: 'Front-End & Web', items: SKILL_FRONT },
+        { title: 'Back-End, APIs & Dados', items: [...SKILL_BACK, ...SKILL_DB] },
         { title: 'IA aplicada', items: SKILL_AI_PT },
+        { title: 'Jogos', items: SKILL_GAMES_PT },
         { title: 'Qualidade & Testes', items: SKILL_QA },
         { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
-        { title: 'Bancos de Dados', items: SKILL_DB },
       ],
       languagesTitle: 'Idiomas',
       languages: [
@@ -334,8 +452,17 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     projects: {
       eyebrow: 'Projetos',
       title: 'Projetos em destaque',
-      lead: 'Produtos que construí de ponta a ponta e alguns cases profissionais. Os repositórios privados eu mostro em entrevista.',
+      lead: 'Trabalhos para clientes, produtos que construí de ponta a ponta e alguns cases profissionais. Os repositórios privados eu mostro em entrevista.',
       items: [
+        {
+          name: 'As Donas do Pedaço — cardápio digital',
+          description:
+            'Cardápio digital de um foodtruck de Avaré. O cliente monta o pedido no celular, escolhe entrega ou retirada e a forma de pagamento, e o pedido chega pronto no WhatsApp da loja, com itens, endereço e total, sem comissão de aplicativo. Vem com um QR code com a marca da loja para o balcão.',
+          tags: ['HTML · CSS · JS', 'Mobile first', 'WhatsApp', 'QR code', 'Vercel'],
+          badge: 'No ar',
+          note: 'Cliente',
+          links: [{ label: 'Ver cardápio', url: LINKS.donasDoPedaco }],
+        },
         {
           name: 'Hexágono — treino de xadrez com IA',
           description:
@@ -368,6 +495,13 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
             { label: 'Jogar', url: LINKS.rumoAoTronoPlay },
             { label: 'Código', url: LINKS.rumoAoTronoCode },
           ],
+        },
+        {
+          name: 'Parcela Certa — app para Nuvemshop',
+          description:
+            'App para a Loja de Aplicativos da Nuvemshop: o lojista define quais meios de pagamento e quantas parcelas aparecem no checkout, conforme o produto, a categoria ou o valor do carrinho. Instalação por OAuth, webhooks de LGPD com assinatura HMAC e script de checkout com o NubeSDK.',
+          tags: ['TypeScript', 'NubeSDK', 'OAuth 2.0', 'Webhooks · HMAC', 'Vercel'],
+          note: 'Em desenvolvimento',
         },
         {
           name: 'Core Design System',
@@ -409,17 +543,10 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           note: 'Código privado',
         },
         {
-          name: 'Design System — Banco Votorantim',
+          name: 'Cases profissionais — Votorantim e Valid',
           description:
-            'Criação de um Design System corporativo para unificar a UI/UX dos produtos digitais do banco, integrado a camadas de BFF.',
-          tags: ['Angular', 'Design System', 'BFF', 'UI/UX'],
-          note: 'Case profissional',
-        },
-        {
-          name: 'Migração Enterprise — Valid',
-          description:
-            'Migração de uma aplicação enterprise complexa do Angular 13 para o 16, com testes automatizados e CI/CD no Jenkins com SonarQube.',
-          tags: ['Angular 13→16', 'Cypress', 'Jenkins', 'SonarQube'],
+            'No Banco Votorantim, criação de um Design System corporativo para unificar a UI/UX dos produtos digitais, integrado a camadas de BFF. Na Valid, migração de uma aplicação enterprise do Angular 13 para o 16, com testes automatizados e CI/CD no Jenkins com SonarQube.',
+          tags: ['Angular 13→16', 'Design System', 'BFF', 'Cypress', 'Jenkins', 'SonarQube'],
           note: 'Case profissional',
         },
       ],
@@ -427,11 +554,11 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     contact: {
       eyebrow: 'Contato',
       title: 'Vamos conversar',
-      lead: 'Aberto a oportunidades remotas e a projetos como freelancer. Fale comigo pelo canal que preferir.',
+      lead: 'Aberto a vagas remotas e a projetos como freelancer: sites, sistemas, auditorias e jogos para Roblox. Fale comigo pelo canal que preferir.',
       emailLabel: 'E-mail',
-      phoneLabel: 'Telefone',
+      phoneLabel: 'Telefone / WhatsApp',
       locationLabel: 'Localização',
-      locationValue: 'São Paulo · SP (Remoto)',
+      locationValue: 'Avaré · SP (atendo remoto)',
     },
     footer: {
       builtWith: 'Construído com Angular e meu próprio Core Design System.',
@@ -443,6 +570,7 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     meta: { langName: 'English' },
     nav: {
       about: 'About',
+      services: 'Services',
       experience: 'Experience',
       skills: 'Skills',
       projects: 'Projects',
@@ -455,15 +583,18 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       viewGithub: 'View GitHub',
       contactMe: 'Get in touch',
       sendEmail: 'Send email',
+      whatsapp: 'Message on WhatsApp',
+      requestQuote: 'Request a quote',
     },
+    cv: { file: 'cv/edson-hirano-cv.pdf', downloadName: 'edson-hirano-cv.pdf' },
     hero: {
       greeting: "Hi, I'm",
       name: 'Edson Hirano',
       role: 'Lead Full-Stack Engineer',
       tagline:
-        'I build web applications for banks and digital security companies, from Angular front-ends to services in Java, Node.js and Python. On my own projects, I build products with applied AI: LLM agents, RAG and automated pipelines.',
-      location: 'São Paulo · Brazil',
-      available: 'Available for remote',
+        'I build web applications for banks and digital security companies, from Angular front-ends to APIs in Java, Node.js and Python. As a freelancer, I build websites for businesses of every size and Roblox games in Lua. On my own projects, I build products with applied AI.',
+      location: 'Avaré · SP, Brazil',
+      available: 'Open to remote roles & freelance',
       stats: [
         { value: '7+', label: 'years in IT (6 as a developer)' },
         { value: '13→22', label: 'Angular versions' },
@@ -476,13 +607,73 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       paragraphs: [
         "I'm a full-stack developer with 7+ years in IT, 6 of them as a developer. I work mostly with Angular on the front-end and Java (Spring Boot), Node.js and Python on the back-end, on systems for banks and digital security companies.",
         "I've led legacy Angular migrations, built design systems, set up automated testing and CI/CD pipelines, and I coach teams on testing practices. I use AI agents such as Claude Code every day, and on my own projects I build products with LLMs, RAG and end-to-end automation.",
+        'I also work as a freelancer: custom websites, landing pages and digital menus for small, medium and large businesses, code audits, and Roblox games in Lua (Luau). My first website client, a food truck in Avaré, takes orders through WhatsApp with the digital menu I built.',
       ],
       highlights: [
         'Legacy Angular migrations to current versions',
         'Automated testing with Jest, Jasmine and Cypress',
         'CI/CD, Docker and cloud deployment',
         'Applied AI: agents, RAG and LLM output validation',
+        'Custom websites and digital menus for businesses',
+        'Roblox games in Lua (Luau)',
       ],
+    },
+    services: {
+      eyebrow: 'Freelance',
+      title: 'How I can help your business',
+      lead: 'Every project is built to fit, with no off-the-shelf template. I work with everyone from small shops to large companies, remotely, wherever you are.',
+      items: [
+        {
+          icon: 'web',
+          title: 'Websites for businesses',
+          description:
+            'Company websites, landing pages and digital menus for small, medium and large businesses: fast on mobile, easy to find on Google, with contact one tap away.',
+          items: [
+            'Company website and landing page',
+            'Digital menu with WhatsApp ordering',
+            'Speed optimization and technical SEO',
+            'Hosting, domain and monthly maintenance',
+          ],
+        },
+        {
+          icon: 'game',
+          title: 'Roblox games',
+          description:
+            'Games and systems in Lua (Luau) for Roblox, with game rules enforced on the server to prevent cheating and monetization that follows the platform policies.',
+          items: [
+            'Simulators, tycoons and idle games',
+            'Economy, collection and progression',
+            'Player data saving',
+            'Game passes and developer products',
+          ],
+        },
+        {
+          icon: 'app',
+          title: 'Custom systems & APIs',
+          description:
+            'Complete applications, from Angular front-ends to APIs in Java, Node.js or Python, with AI integrations and automation where they make sense.',
+          items: [
+            'Admin panels and internal tools',
+            'REST APIs and system integrations',
+            'E-commerce apps and integrations',
+            'Automation and applied AI (LLM and RAG)',
+          ],
+        },
+        {
+          icon: 'audit',
+          title: 'Code audits',
+          description:
+            "A review of an existing application, with a clear report on what works, what's a risk and what to fix first.",
+          items: [
+            'Security and data protection',
+            'Performance and scalability',
+            'Architecture, testing and CI/CD',
+            'Prioritized improvement plan',
+          ],
+        },
+      ],
+      ctaText: "Tell me what you need. I'll reply with a proposal and a timeline.",
+      whatsappMessage: "Hi Edson! I saw your portfolio and I'd like a quote.",
     },
     experience: {
       eyebrow: 'Journey',
@@ -498,6 +689,16 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
             'Technical lead on migrating legacy enterprise systems to current Angular and Java versions.',
             'Microservices, Micro Front-End and BFF architectures with secure API layers.',
             'Built and integrated APIs and security middlewares for sensitive data.',
+          ],
+        },
+        {
+          company: 'Freelancer',
+          role: 'Websites, systems and games developer',
+          period: 'Oct 2026 — Present',
+          bullets: [
+            'Custom websites and digital menus for local businesses. The first client, a food truck in Avaré, takes orders through WhatsApp and pays a monthly subscription.',
+            "Security, scalability and architecture audit of a client's application, with documentation and an improvement plan.",
+            'An app for the Nuvemshop App Store that controls payment methods and installments at checkout (in development).',
           ],
         },
         {
@@ -569,12 +770,12 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
       title: 'Technical skills',
       lead: 'Tools and technologies I use from front-end to deploy.',
       groups: [
-        { title: 'Front-End', items: SKILL_FRONT },
-        { title: 'Back-End & API', items: SKILL_BACK },
+        { title: 'Front-End & Web', items: SKILL_FRONT },
+        { title: 'Back-End, APIs & Data', items: [...SKILL_BACK, ...SKILL_DB] },
         { title: 'Applied AI', items: SKILL_AI_EN },
+        { title: 'Game Development', items: SKILL_GAMES_EN },
         { title: 'Quality & Testing', items: SKILL_QA },
         { title: 'DevOps & Cloud', items: SKILL_DEVOPS },
-        { title: 'Databases', items: SKILL_DB },
       ],
       languagesTitle: 'Languages',
       languages: [
@@ -598,8 +799,17 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     projects: {
       eyebrow: 'Projects',
       title: 'Featured projects',
-      lead: "Products I built end to end, plus a few professional cases. I'm happy to walk through the private repositories in an interview.",
+      lead: "Client work, products I built end to end, and a few professional cases. I'm happy to walk through the private repositories in an interview.",
       items: [
+        {
+          name: 'As Donas do Pedaço — digital menu',
+          description:
+            "A digital menu for a food truck in Avaré, Brazil. Customers build their order on their phone, choose delivery or pickup and how to pay, and the order lands in the shop's WhatsApp ready to go, with items, address and total, and no delivery-app commission. It comes with a branded QR code for the counter.",
+          tags: ['HTML · CSS · JS', 'Mobile first', 'WhatsApp', 'QR code', 'Vercel'],
+          badge: 'Live',
+          note: 'Client',
+          links: [{ label: 'See the menu', url: LINKS.donasDoPedaco }],
+        },
         {
           name: 'Hexágono — AI chess coach',
           description:
@@ -632,6 +842,13 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
             { label: 'Play', url: LINKS.rumoAoTronoPlay },
             { label: 'Code', url: LINKS.rumoAoTronoCode },
           ],
+        },
+        {
+          name: 'Parcela Certa — Nuvemshop app',
+          description:
+            'An app for the Nuvemshop App Store (a leading e-commerce platform in Brazil): merchants choose which payment methods and how many installments show up at checkout, based on product, category or cart value. OAuth install flow, LGPD webhooks signed with HMAC and a checkout script built on NubeSDK.',
+          tags: ['TypeScript', 'NubeSDK', 'OAuth 2.0', 'Webhooks · HMAC', 'Vercel'],
+          note: 'In development',
         },
         {
           name: 'Core Design System',
@@ -673,17 +890,10 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
           note: 'Private code',
         },
         {
-          name: 'Design System — Banco Votorantim',
+          name: 'Professional cases — Votorantim & Valid',
           description:
-            "Built a corporate Design System to unify UI/UX across the bank's digital products, integrated with BFF layers.",
-          tags: ['Angular', 'Design System', 'BFF', 'UI/UX'],
-          note: 'Professional case',
-        },
-        {
-          name: 'Enterprise Migration — Valid',
-          description:
-            'Migrated a complex enterprise application from Angular 13 to 16, with automated testing and CI/CD on Jenkins with SonarQube.',
-          tags: ['Angular 13→16', 'Cypress', 'Jenkins', 'SonarQube'],
+            "At Banco Votorantim, built a corporate Design System to unify UI/UX across the bank's digital products, integrated with BFF layers. At Valid, migrated an enterprise application from Angular 13 to 16, with automated testing and CI/CD on Jenkins with SonarQube.",
+          tags: ['Angular 13→16', 'Design System', 'BFF', 'Cypress', 'Jenkins', 'SonarQube'],
           note: 'Professional case',
         },
       ],
@@ -691,11 +901,11 @@ export const TRANSLATIONS: Record<Locale, Translation> = {
     contact: {
       eyebrow: 'Contact',
       title: "Let's talk",
-      lead: 'Open to remote roles and freelance projects. Reach out through whichever channel you prefer.',
+      lead: 'Open to remote roles and freelance projects: websites, systems, code audits and Roblox games. Reach out through whichever channel you prefer.',
       emailLabel: 'Email',
-      phoneLabel: 'Phone',
+      phoneLabel: 'Phone / WhatsApp',
       locationLabel: 'Location',
-      locationValue: 'São Paulo · Brazil (Remote)',
+      locationValue: 'Avaré · SP, Brazil (Remote)',
     },
     footer: {
       builtWith: 'Built with Angular and my own Core Design System.',
@@ -708,6 +918,12 @@ export const CONTACT = {
   email: 'edson.hirano28@gmail.com',
   phone: '+55 (11) 97626-8626',
   phoneHref: '+5511976268626',
+  whatsappNumber: '5511976268626',
   github: 'https://github.com/hirano28',
   linkedin: 'https://www.linkedin.com/in/edson-hirano-653578167',
 };
+
+/** Link do WhatsApp com a mensagem já escrita no idioma da página. */
+export function whatsappUrl(message: string): string {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}

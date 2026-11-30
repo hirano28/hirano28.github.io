@@ -1,7 +1,3 @@
-.section--alt {
-  background: var(--color-surface-alt);
-}
-
 .experience__head {
   margin-bottom: var(--spacing-2xl);
 }
@@ -10,7 +6,9 @@
   position: relative;
   display: grid;
   gap: var(--spacing-xl);
+  margin: 0;
   padding-left: var(--spacing-xl);
+  list-style: none;
 }
 
 .timeline::before {
